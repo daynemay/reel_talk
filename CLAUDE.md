@@ -16,6 +16,21 @@ npx tsc --noEmit       # type-check without building
 
 There are no tests in this project.
 
+## Release (EAS Build)
+
+Managed Expo workflow — no `android/`/`ios` native dirs checked in; EAS build handles prebuild. `eas.json` defines three profiles:
+
+```bash
+eas build --profile preview --platform android     # internal-distribution APK (installable via link, not Play Store)
+eas build --profile production --platform android   # Android App Bundle (.aab) for Play Console
+eas submit --profile production --platform android   # upload to Play Console (submit.production has no
+                                                       # serviceAccountKeyPath configured yet — will prompt)
+```
+
+`preview` builds an APK meant for direct/ad-hoc install (Play Console will not accept it as a store release). `production` has no `distribution` override, defaulting to `store`, which is what produces the `.aab` Play Console needs. Package: `com.daynemay.reeltalk`, EAS project `daynemay.dev/reel-talk`.
+
+Play Store listing graphics (hi-res icon, feature graphic, screenshots) live in `play-store/`; the in-app `assets/icon.png` / `adaptive-icon.png` / `splash-icon.png` share the same brand mark.
+
 ## Architecture
 
 **saywhat** is an Expo 54 React Native app (new architecture enabled) that lets users build silly emoji sentences and have them read aloud via `expo-speech`.
